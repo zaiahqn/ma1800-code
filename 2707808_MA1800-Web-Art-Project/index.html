@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE BEAUTY OF MEDIA — メディアの美</title>
+  <!-- Stylesheet for editorial site layout, boxed header, banner frame, character motion, and animanga index -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+
+  <!-- Hidden SVG ink-drip / scratch filter inspired by the reference brush logo -->
+  <svg class="ink-filter-defs" aria-hidden="true" width="0" height="0">
+    <defs>
+      <filter id="ink-drip-style" x="-10%" y="-10%" width="120%" height="145%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.035 0.14"
+          numOctaves="3"
+          seed="7"
+          result="noise"
+        />
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          scale="5.5"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="page-shell">
+    <!-- Top site bar with boxed title lockup, Gappy header image, and right-side editorial title -->
+    <header class="site-header">
+      <div class="title-box">
+        <div class="title-lockup">
+          <h1 class="site-title">THE BEAUTY OF MEDIA</h1>
+          <p class="jp-subtext" lang="ja">メディアの美</p>
+        </div>
+      </div>
+
+      <figure class="header-gappy-wrap" tabindex="0">
+        <div class="header-gappy-frame">
+          <img src="gappy.jpg" alt="Josuke Higashikata from JoJo's Bizarre Adventure Part 8: JoJolion" class="header-gappy-img">
+        </div>
+        <span class="header-gappy-jp" lang="ja">東方定助</span>
+        <figcaption class="header-gappy-note">
+          Josuke Higashikata from Part 8 of JoJo's Bizarre Adventure, called JoJolion. Waking up with no memories and pieced together from two different lives, he isn't chasing a past self so much as figuring out who he chooses to become when the truth of his origin is fractured and complicated.
+        </figcaption>
+      </figure>
+
+      <nav class="site-meta" aria-label="Editorial feature">
+        <div class="meta-bubble-trigger" tabindex="0">
+          <span class="meta-label">The Complexity Within Anime</span>
+          <div class="meta-speech-bubble" role="tooltip">
+            Anime isnt this corny cartoon media that people only watch for entertainment, its deep, complex, philosophical and extremely nuanced. u can learn so much from consuming just one great series
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main editorial showcase stage -->
+    <main class="stage-wrap">
+      <section class="banner-box" aria-label="Character showcase banner">
+        <div class="character-anchor">
+          <div class="character-idle">
+            <img src="bigna.jpg" alt="Character feature" class="character-img">
+          </div>
+        </div>
+
+        <div class="center-statement">
+          <h2 class="box-heading">Welcome to The Beauty Of Media</h2>
+          <p class="statement-copy">
+            I created this site in order to display the complexity within Anime and its phenomenal writing. Hopefully helping people understand its not this "weird medium" but instead a highly intellectual and sophisticated type of media through its complex philosophical ideas, psychological depth and intricate layers of subtext. Beyond compelling narratives, it challenges perspectives, examines human nature and conveys profound ideas through symbolism and character development
+          </p>
+          <p class="box-jp-ink" lang="ja">メディアの美</p>
+        </div>
+      </section>
+
+      <!-- Divider line -->
+      <div class="section-rule" aria-hidden="true"></div>
+
+      <!-- Interactive animanga rectangle buttons + right-side analysis overview -->
+      <section class="archive-section" aria-labelledby="archive-heading">
+        <div class="archive-head">
+          <h2 id="archive-heading" class="archive-title">
+            Below are a display of different animangas // click on any that interest you.
+          </h2>
+        </div>
+
+        <div class="archive-layout">
+          <div class="media-grid">
+            <a href="analysis/jjba.html" class="media-card">
+              <div class="media-thumb-wrap">
+                <img src="jojo.jpg" alt="JoJo's Bizarre Adventure artwork" class="media-thumb jojo-thumb">
+              </div>
+              <div class="media-card-body">
+                <h3 class="media-title">JOJOS BIZARRE ADVENTURES</h3>
+                <span class="media-genre">SHONEN</span>
+                <span class="media-go" aria-hidden="true">OPEN ANALYSIS →</span>
+              </div>
+            </a>
+
+            <a href="analysis/re-zero.html" class="media-card">
+              <div class="media-thumb-wrap">
+                <img src="rezero.jpg" alt="Re:Zero Starting Life In Another World artwork" class="media-thumb">
+              </div>
+              <div class="media-card-body">
+                <h3 class="media-title">RE:ZERO</h3>
+                <span class="media-genre">ISEKAI</span>
+                <span class="media-go" aria-hidden="true">OPEN ANALYSIS →</span>
+              </div>
+            </a>
+
+            <a href="analysis/psychopass.html" class="media-card">
+              <div class="media-thumb-wrap">
+                <img src="psychopass.jpg" alt="Psycho Pass artwork" class="media-thumb">
+              </div>
+              <div class="media-card-body">
+                <h3 class="media-title">PSYCHO PASS</h3>
+                <span class="media-genre">CRIME</span>
+                <span class="media-go" aria-hidden="true">OPEN ANALYSIS →</span>
+              </div>
+            </a>
+
+            <a href="analysis/steins-gate.html" class="media-card">
+              <div class="media-thumb-wrap">
+                <img src="steins.jpg" alt="Steins;Gate artwork" class="media-thumb">
+              </div>
+              <div class="media-card-body">
+                <h3 class="media-title">STEINS;GATE</h3>
+                <span class="media-genre">PSYCHOLOGICAL</span>
+                <span class="media-go" aria-hidden="true">OPEN ANALYSIS →</span>
+              </div>
+            </a>
+
+            <a href="analysis/monster.html" class="media-card">
+              <div class="media-thumb-wrap">
+                <img src="monster.jpg" alt="Monster artwork" class="media-thumb">
+              </div>
+              <div class="media-card-body">
+                <h3 class="media-title">MONSTER</h3>
+                <span class="media-genre">SEININ</span>
+                <span class="media-go" aria-hidden="true">OPEN ANALYSIS →</span>
+              </div>
+            </a>
+
+            <a href="analysis/fate.html" class="media-card">
+              <div class="media-thumb-wrap">
+                <img src="fate.jpg" alt="Fate/Stay Night Series artwork" class="media-thumb">
+              </div>
+              <div class="media-card-body">
+                <h3 class="media-title">FATE/STAY NIGHT SERIES</h3>
+                <span class="media-genre">SHONEN</span>
+                <span class="media-go" aria-hidden="true">OPEN ANALYSIS →</span>
+              </div>
+            </a>
+          </div>
+
+          <aside class="archive-sidebar" aria-label="Analysis scope">
+            <p class="archive-sidebar-copy">
+              Each analysis will have a breakdown of the story's writing and display the most compelling and psychological complexities within each series such as characters, themes, mythological symbolism etc. It will explore the most complex ideas within the show in an in-depth analysis
+            </p>
+
+            <div class="sidebar-johnny-group" tabindex="0">
+              <figure class="sidebar-feature-box">
+                <img src="johnny.jpg" alt="Johnny Joestar from JoJo's Bizarre Adventure Part 7: Steel Ball Run" class="sidebar-feature-img">
+                <figcaption class="sidebar-feature-jp" lang="ja">ジョニィ・ジョースター</figcaption>
+              </figure>
+              <p class="sidebar-feature-note">
+                Johnny Joestar from Part 7 of JoJo's Bizarre Adventure, called Steel Ball Run. He starts out bitter, selfish, and driven by a desire to feel whole again, and his redemption isn't a neat moral awakening, it comes slowly through learning to let go of old resentments and take real responsibility for what he wants.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>

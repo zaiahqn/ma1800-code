@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOJOS BIZARRE ADVENTURE THE BEAUTY OF MEDIA</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .subpage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 4px 4px 0px #111111;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      transform: translate(-2px, -3px);
+      box-shadow: 7px 7px 0px #111111;
+      background-color: #111111;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .series-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .series-tag {
+      padding: 0.3rem 0.65rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .series-tag:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .analysis-hero {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 5px 5px 0px #111111;
+      padding: 1.55rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .analysis-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 315px) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .art-frame {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 4px 4px 0px #111111;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .art-frame:hover {
+      transform: translate(-2px, -4px) scale(1.02);
+      box-shadow: 7px 8px 0px #111111;
+    }
+
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.05);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .art-frame:hover img {
+      transform: scale(1.04);
+      filter: contrast(1.09);
+    }
+
+    .art-caption {
+      padding: 0.5rem 0.65rem;
+      border-top: 2px solid #111111;
+      background-color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .art-caption-jp {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease;
+    }
+
+    .art-frame:hover .art-caption-jp,
+    .art-caption-jp:hover {
+      transform: translateY(-2px) scale(1.04);
+      letter-spacing: 0.2em;
+    }
+
+    .char-media-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .secondary-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .secondary-pair .art-caption {
+      padding: 0.4rem 0.45rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+    }
+
+    .secondary-pair .art-caption-jp {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-main-title {
+      font-family: "Arial Narrow", "Helvetica Neue", "Segoe UI", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.95rem, 3.6vw, 2.9rem);
+      line-height: 1.02;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .hero-jp-title {
+      display: inline-block;
+      width: fit-content;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: 0.14em;
+      color: #111111;
+      padding: 0.15rem 0.4rem;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-jp-title:hover {
+      transform: translateY(-2px) scale(1.03);
+      letter-spacing: 0.2em;
+      border-color: #111111;
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .chapter-pill {
+      padding: 0.45rem 0.8rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 3px 3px 0px #111111;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chapter-pill:hover,
+    .chapter-pill:focus-visible {
+      transform: translate(-2px, -3px);
+      background-color: #111111;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .essay-copy {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      line-height: 1.88;
+      letter-spacing: 0.01em;
+      color: #111111;
+    }
+
+    .essay-copy + .essay-copy {
+      margin-top: 0.95rem;
+    }
+
+    .study-section {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 5px 5px 0px #111111;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .study-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid #111111;
+    }
+
+    .study-heading {
+      font-family: "Impact", "Arial Narrow", "Helvetica Neue", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.08;
+    }
+
+    .study-jp {
+      display: inline-block;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: 0.16em;
+      padding: 0.15rem 0.45rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .study-jp:hover {
+      transform: translate(-2px, -2px) scale(1.04);
+      letter-spacing: 0.22em;
+      border-color: #111111;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .study-body-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 300px) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .study-body-grid.reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
+    }
+
+    .arc-beats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .beat-card {
+      padding-left: 1rem;
+      border-left: 2.5px solid #111111;
+    }
+
+    .beat-title {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: #111111;
+    }
+
+    .character-conclusion {
+      margin-top: 0.35rem;
+      padding: 1rem 1.15rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .conclusion-label {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+      color: #111111;
+    }
+
+    .page-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 1rem;
+      border-top: 1.5px solid rgba(17, 17, 17, 0.25);
+    }
+
+    .art-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .art-lightbox-backdrop.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .art-lightbox-card {
+      position: relative;
+      max-width: min(680px, 94vw);
+      max-height: 90vh;
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 8px 8px 0px #111111;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transform: scale(0.95) translateY(8px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .art-lightbox-backdrop.is-open .art-lightbox-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .art-lightbox-card img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border: 2px solid #111111;
+      object-fit: contain;
+    }
+
+    .art-lightbox-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .art-lightbox-close {
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 2px 2px 0px #111111;
+      padding: 0.3rem 0.65rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .art-lightbox-close:hover {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .analysis-hero-grid,
+      .study-body-grid,
+      .study-body-grid.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .study-body-grid.reverse .char-media-column {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="page-shell">
+    <div class="subpage-topbar">
+      <a href="../index.html" class="back-link">BACK TO ARCHIVE</a>
+      <div class="series-badge-group">
+        <span class="series-tag">SUPERNATURAL ACTION</span>
+      </div>
+    </div>
+
+    <header class="analysis-hero" id="overview">
+      <div class="analysis-hero-grid">
+        <figure class="art-frame">
+          <img src="../stoneocean.jpg" data-fallback-src="../stoneocean.png" alt="JoJo's Bizarre Adventure Stone Ocean artwork">
+          <figcaption class="art-caption">
+            STONE OCEAN
+            <br>
+            <span class="art-caption-jp" lang="ja">ストーンオーシャン</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero-title-block">
+          <h1 class="hero-main-title">JOJO'S BIZARRE ADVENTURE: STONE OCEAN</h1>
+          <p class="hero-jp-title" lang="ja">ジョジョの奇妙な冒険 ストーンオーシャン</p>
+
+          <p class="essay-copy">
+            JoJo's Bizarre Adventure spans nine total parts across generations and each part stands completely apart from the others with its own plotline and cast alongside distinct villains and themes. Because every single part carries its own identity in writing and characterization rather than repeating the same formula, I am focusing today on my personal favourite animated story in the series which is Stone Ocean. While the first six stories are fully animated for anyone to watch right now, the remaining three parts exist strictly in manga form and represent the absolute creative peak of Hirohiko Araki's writing in my eyes even though I will leave those manga chapters aside for today.
+          </p>
+
+          <p class="essay-copy">
+            What makes JoJo's Bizarre Adventure so unforgettable is how completely unafraid it is to treat style and psychology as inseparable forces. Araki's visual craft is so singular that his artwork has even been exhibited inside the Louvre, blending high fashion silhouettes and dramatic statuesque poses with battles where raw muscle matters far less than nerve and creative deduction. At the heart of the power system are Stands, supernatural manifestations of a person's soul and fighting spirit that take unique forms with hyper specific rules, meaning every clash turns into a psychological chess match where intelligence and willpower decide who survives.
+          </p>
+
+          <p class="essay-copy">
+            Stone Ocean in particular is one of the most compelling narratives in the franchise because it begins as a claustrophobic slow burn inside a maximum security Florida prison before expanding into a desperate race to stop the entire universe from being reset. Everything ties back to the generational "curse" of the Joestar bloodline, an inherited fate forged all the way back in Part 1 through Jonathan Joestar's fatal clash with the ancient vampire Dio. Because that rivalry bound their bloodline to an endless cycle of confrontation, no Joestar was ever truly allowed to live in ordinary peace, and Stone Ocean pushes that inherited gravity to its breaking point.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="chapter-nav" aria-label="Analysis sections">
+      <a href="#overview" class="chapter-pill">// CORE ASPECT OF THE STORY //</a>
+      <a href="#jolyne" class="chapter-pill">// JOLYNE CUJOH //</a>
+      <a href="#pucci" class="chapter-pill">// ENRICO PUCCI //</a>
+      <a href="#weather" class="chapter-pill">// WEATHER REPORT //</a>
+    </nav>
+
+    <main>
+      <section class="study-section" id="jolyne" aria-labelledby="jolyne-heading">
+        <div class="study-header">
+          <h2 id="jolyne-heading" class="study-heading">// JOLYNE CUJOH //</h2>
+          <span class="study-jp" lang="ja">空条 徐倫</span>
+        </div>
+
+        <div class="study-body-grid">
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../jolyne1.jpg" data-fallback-src="../jolyne1.png" alt="Jolyne Cujoh character artwork one">
+              <figcaption class="art-caption">
+                THE PRISONER
+                <br>
+                <span class="art-caption-jp" lang="ja">囚われの少女</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../jolyne2.jpg" data-fallback-src="../jolyne2.png" alt="Jolyne Cujoh character artwork two">
+                <figcaption class="art-caption">
+                  STONE FREE
+                  <br>
+                  <span class="art-caption-jp" lang="ja">ストーン・フリー</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../jolyne3.jpg" data-fallback-src="../jolyne3.png" alt="Jolyne Cujoh character artwork three">
+                <figcaption class="art-caption">
+                  BREAKING THE CURSE
+                  <br>
+                  <span class="art-caption-jp" lang="ja">運命の解放</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Beginning</h3>
+              <p class="essay-copy">
+                Jolyne Cujoh is my personal favourite protagonist across parts one through six because she stands out as the most human and intricately written Joestar of the animated era. She enters the story as a naive teenager framed for a crime by a pathetic boyfriend, carrying a loud rebellious streak that masks deep emotional insecurity. Having grown up with an absent father, Jolyne built a "bratty" and defiant exterior specifically to provoke attention and prove to herself that her existence mattered when the person she wanted love from most was never there. That internal conflict between wanting closeness while projecting bitter independence makes her early vulnerability feel completely grounded rather than heroic on arrival.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Stone Free</h3>
+              <p class="essay-copy">
+                When her father Jotaro Kujo suddenly visits her inside Green Dolphin Street Prison after years of silence, Jolyne initially lashes out with pure resentment and blames his absence for everything she became. However, as she uncovers why Jotaro kept his distance, her worldview shifts entirely because she realizes he stayed away to shield her from the "gravity" of Stand users—individuals wielding humanoid manifestations of their own souls who are inevitably drawn toward one another into lethal conflict. Awakening her own Stand, Stone Free, which lets her unravel her body into seemingly fragile string, reflects that exact transformation as she turns a modest, limited ability into a weapon of razor-sharp intellect and adaptability while growing into a resilient leader who truly understands her father's quiet love.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Conclusion</h3>
+              <p class="essay-copy">
+                By the final confrontation with the priest Enrico Pucci, Jolyne's willpower has matured to the point where she willingly sacrifices her own life to ensure young Emporio escapes and finishes the fight. Her death carries immense weight because it refuses cheap plot armor and honors the realistic limitations of the string ability she was given, proving that her true strength lay in her resolve rather than overwhelming power. Through that sacrifice, she finally shatters the century-old Joestar "curse," allowing her soul to be reborn in the reset universe as Irene—a woman freed from inherited battles who can finally live a life of genuine peace.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="study-section" id="pucci" aria-labelledby="pucci-heading">
+        <div class="study-header">
+          <h2 id="pucci-heading" class="study-heading">// ENRICO PUCCI //</h2>
+          <span class="study-jp" lang="ja">エンリコ・プッチ</span>
+        </div>
+
+        <div class="study-body-grid reverse">
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Background</h3>
+              <p class="essay-copy">
+                Enrico Pucci is one of the most fascinating antagonists to look into because his cruelty is entirely wrapped in devotion and spiritual certainty. As a Catholic priest who crossed paths with Dio—the ancient vampire from Part 1 whose clash with Jonathan Joestar ignited the Joestar curse—Pucci inherited Dio's philosophy of achieving "Heaven" and elevating humanity beyond despair. Pucci becomes obsessed with resetting the entire universe so that every human soul experiences their future in advance, genuinely believing that if people know every tragedy and joy awaiting them ahead of time, they will achieve total peace and "happiness" without ever suffering the shock of sudden loss.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Backstory</h3>
+              <p class="essay-copy">
+                However, Pucci's ideology is deeply entangled with egotistical self-deception and buried guilt over destroying his own family. His backstory reveals that his obsession with making "fate" visible and absolute stems from his inability to face the truth that his own choices ruined the lives of his twin brother and his younger sister. Rather than confronting himself as the monster who tore his family apart, Pucci shifts all accountability onto "fate" itself, convincing himself that foreknowledge would have spared them and using a grand cosmic crusade to justify every atrocity he commits along the way.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Conclusion</h3>
+              <p class="essay-copy">
+                In true Araki fashion, where villains who violate human dignity receive poetic and agonizing downfalls, Pucci is ultimately undone by Emporio wielding Weather Report's own Stand against him inside the very universe Pucci tried to perfect. What makes Pucci so chilling right up to his end is his unshakable conviction that he is a righteous servant of God acting for humanity's salvation. Blinded by spiritual pride and his need to rewrite fate, he never once recognizes his own cruelty, embodying the exact delusion Weather Report exposes when calling out an evil that refuses to see itself as evil.
+              </p>
+            </div>
+          </div>
+
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../pucci1.jpg" data-fallback-src="../pucci1.png" alt="Enrico Pucci character artwork one">
+              <figcaption class="art-caption">
+                THE PRIEST
+                <br>
+                <span class="art-caption-jp" lang="ja">神父の信念</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../pucci2.jpg" data-fallback-src="../pucci2.png" alt="Enrico Pucci character artwork two">
+                <figcaption class="art-caption">
+                  WAY TO HEAVEN
+                  <br>
+                  <span class="art-caption-jp" lang="ja">天国への道</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../pucci3.jpg" data-fallback-src="../pucci3.png" alt="Enrico Pucci character artwork three">
+                <figcaption class="art-caption">
+                  MADE IN HEAVEN
+                  <br>
+                  <span class="art-caption-jp" lang="ja">メイド・イン・ヘブン</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="study-section" id="weather" aria-labelledby="weather-heading">
+        <div class="study-header">
+          <h2 id="weather-heading" class="study-heading">// WEATHER REPORT //</h2>
+          <span class="study-jp" lang="ja">ウェザー・リポート</span>
+        </div>
+
+        <div class="study-body-grid">
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../weather1.jpg" data-fallback-src="../weather1.png" alt="Weather Report character artwork one">
+              <figcaption class="art-caption">
+                THE AMNESIAC
+                <br>
+                <span class="art-caption-jp" lang="ja">記憶なき男</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../weather2.jpg" data-fallback-src="../weather2.png" alt="Weather Report character artwork two">
+                <figcaption class="art-caption">
+                  HEAVY WEATHER
+                  <br>
+                  <span class="art-caption-jp" lang="ja">ヘビー・ウェザー</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../weather3.jpg" data-fallback-src="../weather3.png" alt="Weather Report character artwork three">
+                <figcaption class="art-caption">
+                  UNFORGIVING STORM
+                  <br>
+                  <span class="art-caption-jp" lang="ja">最悪の悪</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Introduction</h3>
+              <p class="essay-copy">
+                Weather Report first appears inside the prison as a quiet, stoic amnesiac who has spent years locked away with no memory of his name or where he came from. Beneath that calm exterior lies a terrifying truth, because Weather is actually Pucci's estranged twin brother whose memories Pucci physically extracted and sealed away in order to stop him from unleashing indiscriminate ruin upon the world. Stripped of his past, Weather operates purely on instinct and quiet loyalty toward Jolyne while carrying a void inside himself that nobody around him yet understands.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Backstory</h3>
+              <p class="essay-copy">
+                Weather's tragedy begins at birth when a grieving mother in a hospital swapped her deceased infant for Weather, leaving him to grow up completely unaware that Pucci was his twin brother and Perla was his younger sister. When he met Perla in his youth and fell deeply in love with her without knowing their blood tie, Araki deliberately frames the tragedy through the narrator's haunting question of whether that misfortune could ever be called Weather's "fault" when he acted purely out of sincere ignorance. However, when Pucci hired bigoted thugs to intimidate Weather away from Perla, the brutal beating left Weather unconscious and led Perla to believe he had been murdered, driving her to take her own life off a cliff because she could not bear living in a world without him. Waking up to Perla's death shattered Weather completely, and when his own Stand instinctively prevented every attempt he made to end his life and join her, his grief twisted into an unquenchable rage against Pucci and humanity itself until Pucci stripped away his memories.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Conclusion</h3>
+              <p class="essay-copy">
+                Once his memories finally return, Weather becomes a relentless storm of vengeance determined to hunt Pucci down and end his crusade once and for all. His dynamic with Pucci serves as the moral mirror of Stone Ocean, contrasting Pucci's cold, self-righteous manipulation of fate against Weather's raw, unfiltered rage over the real human lives Pucci destroyed. When Weather condemns Pucci by declaring that an evil which does not realize it is evil is the worst kind of all, he strips away every holy excuse Pucci hides behind and leaves behind the exact Stand disc that ultimately delivers Pucci's destruction.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer-bar">
+      <a href="#top" class="chapter-pill">BACK TO TOP</a>
+    </footer>
+  </div>
+
+  <div class="art-lightbox-backdrop" id="artLightbox" aria-hidden="true">
+    <div class="art-lightbox-card" role="dialog" aria-modal="true" aria-label="Artwork preview">
+      <img id="artLightboxImg" src="" alt="">
+      <div class="art-lightbox-meta">
+        <span id="artLightboxCaption">ARTWORK PREVIEW</span>
+        <button type="button" class="art-lightbox-close" id="artLightboxClose">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function initJoJoPage() {
+        var navLinks = document.querySelectorAll('a[href^="#"]');
+        navLinks.forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            var targetId = link.getAttribute("href");
+            if (!targetId || targetId === "#") return;
+            var targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              event.preventDefault();
+              targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+
+        var backdrop = document.getElementById("artLightbox");
+        var lightboxImg = document.getElementById("artLightboxImg");
+        var lightboxCaption = document.getElementById("artLightboxCaption");
+        var closeBtn = document.getElementById("artLightboxClose");
+
+        function openLightbox(img, frame) {
+          if (!img || !backdrop || !lightboxImg) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || "Artwork preview";
+          var captionEl = frame ? frame.querySelector(".art-caption") : null;
+          if (lightboxCaption) {
+            lightboxCaption.textContent = captionEl
+              ? captionEl.textContent.replace(/\s+/g, " ").trim()
+              : (img.alt || "ARTWORK PREVIEW");
+          }
+          backdrop.classList.add("is-open");
+          backdrop.setAttribute("aria-hidden", "false");
+        }
+
+        function closeLightbox() {
+          if (!backdrop) return;
+          backdrop.classList.remove("is-open");
+          backdrop.setAttribute("aria-hidden", "true");
+          if (lightboxImg) {
+            lightboxImg.src = "";
+          }
+        }
+
+        var frames = document.querySelectorAll(".art-frame");
+        frames.forEach(function (frame) {
+          var img = frame.querySelector("img");
+          if (img) {
+            img.addEventListener("error", function () {
+              var currentSrc = img.getAttribute("src") || "";
+              var customFallback = img.getAttribute("data-fallback-src");
+
+              if (customFallback && !img.dataset.customFallbackTried) {
+                img.dataset.customFallbackTried = "1";
+                img.setAttribute("src", customFallback);
+                return;
+              }
+
+              if (currentSrc.indexOf("../") === 0 && !img.dataset.parentFallbackTried) {
+                img.dataset.parentFallbackTried = "1";
+                img.setAttribute("src", currentSrc.slice(3));
+              }
+            });
+          }
+
+          frame.addEventListener("click", function () {
+            openLightbox(img, frame);
+          });
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener("click", closeLightbox);
+        }
+
+        if (backdrop) {
+          backdrop.addEventListener("click", function (event) {
+            if (event.target === backdrop) {
+              closeLightbox();
+            }
+          });
+        }
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            closeLightbox();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initJoJoPage);
+      } else {
+        initJoJoPage();
+      }
+    })();
+  </script>
+
+</body>
+</html>

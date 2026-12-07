@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RE ZERO THE BEAUTY OF MEDIA</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .subpage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 4px 4px 0px #111111;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      transform: translate(-2px, -3px);
+      box-shadow: 7px 7px 0px #111111;
+      background-color: #111111;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .series-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .series-tag {
+      padding: 0.3rem 0.65rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .series-tag:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .analysis-hero {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 5px 5px 0px #111111;
+      padding: 1.55rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .analysis-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 315px) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .art-frame {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 4px 4px 0px #111111;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .art-frame:hover {
+      transform: translate(-2px, -4px) scale(1.02);
+      box-shadow: 7px 8px 0px #111111;
+    }
+
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.05);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .art-frame:hover img {
+      transform: scale(1.04);
+      filter: contrast(1.09);
+    }
+
+    .art-caption {
+      padding: 0.5rem 0.65rem;
+      border-top: 2px solid #111111;
+      background-color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .art-caption-jp {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease;
+    }
+
+    .art-frame:hover .art-caption-jp,
+    .art-caption-jp:hover {
+      transform: translateY(-2px) scale(1.04);
+      letter-spacing: 0.2em;
+    }
+
+    .char-media-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .secondary-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .secondary-pair .art-caption {
+      padding: 0.4rem 0.45rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+    }
+
+    .secondary-pair .art-caption-jp {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-main-title {
+      font-family: "Arial Narrow", "Helvetica Neue", "Segoe UI", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.95rem, 3.6vw, 2.9rem);
+      line-height: 1.02;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .hero-jp-title {
+      display: inline-block;
+      width: fit-content;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: 0.14em;
+      color: #111111;
+      padding: 0.15rem 0.4rem;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-jp-title:hover {
+      transform: translateY(-2px) scale(1.03);
+      letter-spacing: 0.2em;
+      border-color: #111111;
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .chapter-pill {
+      padding: 0.45rem 0.8rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 3px 3px 0px #111111;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chapter-pill:hover,
+    .chapter-pill:focus-visible {
+      transform: translate(-2px, -3px);
+      background-color: #111111;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .essay-copy {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      line-height: 1.88;
+      letter-spacing: 0.01em;
+      color: #111111;
+    }
+
+    .essay-copy + .essay-copy {
+      margin-top: 0.95rem;
+    }
+
+    .study-section {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 5px 5px 0px #111111;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .study-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid #111111;
+    }
+
+    .study-heading {
+      font-family: "Impact", "Arial Narrow", "Helvetica Neue", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.08;
+    }
+
+    .study-jp {
+      display: inline-block;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: 0.16em;
+      padding: 0.15rem 0.45rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .study-jp:hover {
+      transform: translate(-2px, -2px) scale(1.04);
+      letter-spacing: 0.22em;
+      border-color: #111111;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .study-body-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 300px) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .study-body-grid.reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
+    }
+
+    .arc-beats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .beat-card {
+      padding-left: 1rem;
+      border-left: 2.5px solid #111111;
+    }
+
+    .beat-title {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: #111111;
+    }
+
+    .character-conclusion {
+      margin-top: 0.35rem;
+      padding: 1rem 1.15rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .conclusion-label {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+      color: #111111;
+    }
+
+    .page-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 1rem;
+      border-top: 1.5px solid rgba(17, 17, 17, 0.25);
+    }
+
+    .art-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .art-lightbox-backdrop.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .art-lightbox-card {
+      position: relative;
+      max-width: min(680px, 94vw);
+      max-height: 90vh;
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 8px 8px 0px #111111;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transform: scale(0.95) translateY(8px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .art-lightbox-backdrop.is-open .art-lightbox-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .art-lightbox-card img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border: 2px solid #111111;
+      object-fit: contain;
+    }
+
+    .art-lightbox-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .art-lightbox-close {
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 2px 2px 0px #111111;
+      padding: 0.3rem 0.65rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .art-lightbox-close:hover {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .analysis-hero-grid,
+      .study-body-grid,
+      .study-body-grid.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .study-body-grid.reverse .char-media-column {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="page-shell">
+    <div class="subpage-topbar">
+      <a href="../index.html" class="back-link">BACK TO ARCHIVE</a>
+      <div class="series-badge-group">
+        <span class="series-tag">ISEKAI</span>
+      </div>
+    </div>
+
+    <header class="analysis-hero" id="overview">
+      <div class="analysis-hero-grid">
+        <figure class="art-frame">
+          <img src="../rezero1.jpg" alt="Re Zero Starting Life in Another World artwork">
+          <figcaption class="art-caption">
+            STARTING LIFE FROM ZERO IN ANOTHER WORLD
+            <br>
+            <span class="art-caption-jp" lang="ja">ゼロから始める異世界生活</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero-title-block">
+          <h1 class="hero-main-title">RE ZERO STARTING LIFE IN ANOTHER WORLD</h1>
+          <p class="hero-jp-title" lang="ja">Re ゼロから始める異世界生活</p>
+
+          <p class="essay-copy">
+            If you have barely watched anime or have never watched it at all, a large portion of fantasy stories are constructed around escapist wish fulfillment. A regular person is pulled into another world, wakes up with broken, overpowered abilities, levels up without much resistance, and gets treated like a special hero who can bend reality to their will. That kind of narrative lets a character bypass messy psychological growth because overwhelming power solves problems and gives the audience a fantasy where real life flaws no longer matter. Re Zero is written as a direct subversion of that formula. Instead of offering an escape from reality, it places an ordinary teenager into an unforgiving fantasy world that strips away every illusion he uses to avoid confronting who he actually is.
+          </p>
+
+          <p class="essay-copy">
+            In Re Zero, arriving in another world does not hand out a cheat code, a secret noble bloodline, or effortless combat mastery. The protagonist has no superhuman strength and no way to overpower threats in a fair fight. Instead, he possesses Return by Death, an ability that pulls him back to an earlier point in time whenever he dies while everyone else's memories of what happened disappear. For someone unfamiliar with the series, it is crucial to see that Return by Death is not merely there to inflict shock value or act like a convenient video game retry button. It works as a psychological mechanism that exposes his blind spots, forces him to confront the consequences of his ego alongside his self loathing, and reveals how human beings actually change when suffering stops being a shortcut.
+          </p>
+
+          <p class="essay-copy">
+            While the series subjects a regular teenager to severe trauma and makes his gradual transformation into someone who genuinely cares for others deeply moving, the narrative is not defined by suffering for its own sake. Every loop tests his powerlessness alongside his altruism, bravery, and effect on the world. Beneath the witches, monsters, royal succession politics, and dark twists, the story examines what happens when someone stops trying to play a hero to prove their worth and starts learning how to value themselves while treating other people as real human beings rather than pieces in a plan.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="chapter-nav" aria-label="Analysis sections">
+      <a href="#overview" class="chapter-pill">// CORE ASPECT OF THE STORY //</a>
+      <a href="#subaru" class="chapter-pill">// NATSUKI SUBARU //</a>
+      <a href="#emilia" class="chapter-pill">// EMILIA //</a>
+      <a href="#aldebaran" class="chapter-pill">// ALDEBARAN //</a>
+    </nav>
+
+    <main>
+      <section class="study-section" id="subaru" aria-labelledby="subaru-heading">
+        <div class="study-header">
+          <h2 id="subaru-heading" class="study-heading">// NATSUKI SUBARU //</h2>
+          <span class="study-jp" lang="ja">ナツキ スバル</span>
+        </div>
+
+        <div class="study-body-grid">
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../subaru1.jpg" alt="Natsuki Subaru character artwork one">
+              <figcaption class="art-caption">
+                CHILD OF WAR
+                <br>
+                <span class="art-caption-jp" lang="ja">戦いの子</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../subaru2.jpg" alt="Natsuki Subaru character artwork two">
+                <figcaption class="art-caption">
+                  RETURN BY DEATH
+                  <br>
+                  <span class="art-caption-jp" lang="ja">死に戻り</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../subaru3.jpg" alt="Natsuki Subaru character artwork three">
+                <figcaption class="art-caption">
+                  YOU ARE AN AMAZING GUY, NATSUKI SUBARU
+                  <br>
+                  <span class="art-caption-jp" lang="ja">菜月・スバルは素晴らしい男だ</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Summoned to Another World</h3>
+              <p class="essay-copy">
+                Subaru Natsuki is my personal favourite protagonist in fiction. When he is abruptly pulled out of his normal life and dropped into a fantasy world, he behaves as though he has walked straight into a story where he is automatically the main character. He puts on a loud jester act, cracks jokes, strikes dramatic poses, and tries far too hard to entertain or stand out. For someone who has never watched anime, his behavior at the beginning can easily feel annoying, loud, or cringey, and that reaction is completely intentional. His jester act is not genuine confidence. It is a defense mechanism he developed so people would laugh, pay attention, and attach value to his presence, because on his own he does not believe his existence carries any inherent worth.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Psychological Depth</h3>
+              <p class="essay-copy">
+                Examining his backstory, especially in the light novel, reveals psychological depth far beyond surface level jokes. Back home, Subaru grew up in the shadow of his father, who was warm, admired, and naturally good at connecting with people, and Subaru constantly compared himself to him. Even when his parents cared for him, Subaru felt unable to live up to the standard he measured himself against, which slowly hardened into an identity complex alongside deep seated self hatred. He put on a jester act at school so people would add value to his character, and when that was not enough he shut himself away and hated who he was. When he gets summoned and uses Return by Death, dying over and over again is not merely there to depict pain. It works as a plot device that probes into his mind and exposes his flaws, showing how he puts on an act trying to look stronger than he really is while slipping into treating people almost like side characters in his own head. Because only he remembers failed loops, he goes through horrendous experiences in isolation while people around him misunderstand his actions. Early on, Rem, a loyal twin maid who is deeply devoted to her sister while initially distrustful of outsiders, even tortures him out of fear and suspicion because she does not know what he is doing or why he smells of the witch, before she later comes to love him deeply after he saves her and shows how much he genuinely cares. In arc three, that same internal rot spills out in full view as he embarrasses himself in the royal capital, clashes with Julius, a refined and capable knight who represents the standards and pride Subaru lacks, grows desperate and begs Crusch, a sharp and commanding royal candidate, for help, and throws away his pride before Priscilla, another haughty royal candidate, out of survivor guilt, only to learn how wrong his arrogant assumptions were. When he later talks with Emilia, he also has to confront the entitlement buried inside his pain, having felt like he deserved her love simply because he was suffering and saving her, which he comes to realize is not how genuine love or mutual respect works.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Learning to Love Oneself</h3>
+              <p class="essay-copy">
+                Because Subaru is so deeply loving while hating himself so much at first, he would rather absorb all the pain himself than let his friends suffer, treating his own life as disposable and even believing that for long term gain his friends must shoulder some pain in order to develop rather than him trying to shield them from every hardship alone. In arc four, Otto, a practical and perceptive merchant who becomes one of Subaru's closest allies, helps him realize that he can ask for help from his friends without shouldering every burden in isolation, while the witches, ancient figures tied to primal desires and sins, alongside Satella, the feared Witch of Envy whose mysterious obsession with Subaru shapes his curse, push him toward valuing himself and recognizing that he matters to his friends beyond his own death, even as Subaru asks himself how he can truly help them beyond simply dying over and over again. Then in arc six, he loses his memories in the middle of a brutal situation where everything goes wrong. Stripped of his past memories while constantly compared to who he used to be instead of his father, that pressure puts immense stress on him and causes his self hatred to grow until he gets stuck, much like in the beginning, before having a conversation with himself in the amazing guy sequence where he realizes how amazing he actually is for fighting out of love for others despite his powerlessness.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Character Development</h3>
+              <p class="essay-copy">
+                By arc five and the later arcs, Subaru's growth becomes visible directly in his actions and words rather than sudden super strength. In arc five, he openly admits feeling shameful about how he acted earlier, showing genuine accountability instead of running from his past mistakes. He still is not a fighter who can brute force every threat on his own, yet his powerlessness no longer breaks him into fake bravado or lonely self destruction. His speeches alongside the way he rallies people carry real authority because he understands fear, failure, and human vulnerability firsthand, and his altruism becomes healthier as he learns to practice genuine humanism toward both himself and the people fighting beside him.
+              </p>
+            </div>
+
+            <div class="character-conclusion">
+              <h3 class="conclusion-label">Conclusion</h3>
+              <p class="essay-copy">
+                Subaru works so well because he is not written like an untouchable ideal hero. He is a deeply human teenager whose self hatred, identity complex, pride, survivor guilt, and desire to be valued drive his biggest mistakes, while his compassion, stubbornness, and love for others make his growth feel earned. Watching him move from hiding behind a jester mask while hating himself to owning his shame, practicing real humanism, and accepting his own worth is what makes his character arc so compelling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="study-section" id="emilia" aria-labelledby="emilia-heading">
+        <div class="study-header">
+          <h2 id="emilia-heading" class="study-heading">// EMILIA //</h2>
+          <span class="study-jp" lang="ja">エミリア</span>
+        </div>
+
+        <div class="study-body-grid reverse">
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Prejudice and Discrimination</h3>
+              <p class="essay-copy">
+                For someone who has never watched the show, Emilia is a silver haired half elf and a royal candidate competing for the throne of Lugunica who has to shoulder constant prejudice, discrimination, and racism because she is a half witch and gets called a half devil due to resembling Satella, the Witch of Envy, a calamitous figure from centuries ago known for terrifying destruction and darkness. Why does she receive that prejudice? Because people project generational fear, superstition, and anger onto her appearance before she ever gets a chance to prove who she is, treating her as a walking symbol of disaster rather than a human being. How does living with that racism and discrimination affect her? She is gentle and considerate at heart, yet she often holds back, doubts herself, and acts as if she has to be careful or apologetic just to exist around people who judge her on sight.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Emotional Suffering</h3>
+              <p class="essay-copy">
+                Emilia's emotional suffering comes from years of being sheltered and kept away from painful truths about her own past. Puck, a great spirit who acted as her protective guardian and father figure for years, helps her realize that she is actually loved in this world despite how cruelly society treats her, yet that protection also leaves her afraid to face her buried memories and what she went through in her earlier life. In arc four, losing Puck while having Subaru break his promise to stay by her side is deeply painful at the time, yet that exact shock helps her develop and grow as a person by forcing her through the trials of Echidna, the Witch of Greed who tests people's minds and pasts inside the Sanctuary, making her confront the grief and truth she had been avoiding. Subaru's impact on her is massive across arc four and into arc five, where her dynamic with Subaru grows complex because both of them push each other to confront painful illusions, learn self worth, and stand on their own rather than hiding behind fear or false promises.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Character Development</h3>
+              <p class="essay-copy">
+                As the story progresses into arc five and beyond, Emilia grows from someone who is sheltered, hesitant, and second guesses herself into someone who speaks with real conviction and stands firmly on her own as a royal candidate. Instead of wishing away who she is to please people who hate her, she learns to accept her identity, care for others without losing herself, and step forward with quiet resolve.
+              </p>
+            </div>
+
+            <div class="character-conclusion">
+              <h3 class="conclusion-label">Conclusion</h3>
+              <p class="essay-copy">
+                Emilia's writing shines because her strength is not loud or aggressive at first. Facing discrimination, pushing through her fear of her past memories in arc four, and growing into someone with real self love alongside altruism and humanism turns her into a deeply moving character whose growth complements Subaru's at every step.
+              </p>
+            </div>
+          </div>
+
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../emilia1.jpg" alt="Emilia character artwork one">
+              <figcaption class="art-caption">
+                THE FROZEN WITCH
+                <br>
+                <span class="art-caption-jp" lang="ja">氷結の魔女</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../emilia2.jpg" alt="Emilia character artwork two">
+                <figcaption class="art-caption">
+                  RESEMBLANCE OF SATELLA
+                  <br>
+                  <span class="art-caption-jp" lang="ja">嫉妬の魔女の面影</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../emilia3.jpg" alt="Emilia character artwork three">
+                <figcaption class="art-caption">
+                  TELL ME YOUR NAME
+                  <br>
+                  <span class="art-caption-jp" lang="ja">名前を教えて</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="study-section" id="aldebaran" aria-labelledby="aldebaran-heading">
+        <div class="study-header">
+          <h2 id="aldebaran-heading" class="study-heading">// ALDEBARAN //</h2>
+          <span class="study-jp" lang="ja">アルデバラン</span>
+        </div>
+
+        <div class="study-body-grid">
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../aldebaran1.jpg" alt="Aldebaran character artwork one">
+              <figcaption class="art-caption">
+                THE FOLLOWER STAR
+                <br>
+                <span class="art-caption-jp" lang="ja">追随星</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../aldebaran2.jpg" alt="Aldebaran character artwork two">
+                <figcaption class="art-caption">
+                  THE DARK FOLLOWER STAR
+                  <br>
+                  <span class="art-caption-jp" lang="ja">闇の追随星</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../aldebaran3.jpg" alt="Aldebaran character artwork three">
+                <figcaption class="art-caption">
+                  SEALING OF THE VARIABLE
+                  <br>
+                  <span class="art-caption-jp" lang="ja">変数の封印</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Who He Is</h3>
+              <p class="essay-copy">
+                Aldebaran is a masked warrior who comes across as laid back, sarcastic, and detached on the surface, yet carries heavy history alongside deliberate motives underneath. Rather than acting like a flashy powerhouse, he survives through grit, planning, and enduring brutal odds while keeping his deeper goals guarded. His life is heavily shaped by expectations much like Subaru's, tied to Echidna, the Witch of Greed whose schemes and forbidden knowledge echo across the story, alongside the weight of being raised with the purpose of opposing or defeating Satella, the feared Witch of Envy who stands as an undefeatable force, which echoes the chilling idea behind nobody being able to defeat what Echidna created while causing Aldebaran to lose his sense of self and recognize himself as a tool rather than an independent person, a reality directly reflected in his name as the following star. Just as Subaru prioritizes Emilia, Aldebaran makes his entire existence revolve around Priscilla Barielle, a royal candidate competing for the throne of Lugunica just like Emilia, showing intense loyalty by dying repeatedly through brutal trial and error, including enduring immense numbers of deaths trying to save her or stop her from walking into lethal danger. In arc nine, Aldebaran seals Subaru and Beatrice, a spirit bound to a forbidden library who eventually forms a deep bond with Subaru, away because he views Subaru's resets and unpredictable interference as a threat to the rigid outcome he is trying to force through, choosing cold control over letting Subaru's fate reshape everything.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Foil to Subaru</h3>
+              <p class="essay-copy">
+                Aldebaran parallels Subaru so closely that their differences stand out even sharper. Both are outsiders with modern roots who rely on humor and deflection to hide heavy pain, both are weighed down by expectations alongside feelings of inadequacy, and both endure repeated deaths and resets to protect people they care about. Yet where Subaru constantly dies to keep his friends alive while fighting to open up, value himself, and hold onto his humanity alongside others even when he feels powerless, Aldebaran feels much more guarded, worn down, and detached, showing how someone with similar modern sensibilities and heavy burdens can lean into cold calculation, sacrifice, and sealing away threats rather than trust and self acceptance.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Complexity</h3>
+              <p class="essay-copy">
+                What makes Aldebaran so complex and well written is not merely that he hides emotions behind jokes, it is how his devotion to Priscilla as a royal candidate, his deeper origins alongside expectations tied to Echidna and Satella, and his shift across arcs seven, eight, and nine give his choices real moral weight. Standing beside someone as commanding and uncompromising as Priscilla highlights how loyal, stubborn, and weighed down he is after dying over and over for her, while his escalating actions in the later arcs push him into tense conflict that tests altruism, self hatred, and humanism when someone decides only a rigid purpose matters.
+              </p>
+            </div>
+
+            <div class="character-conclusion">
+              <h3 class="conclusion-label">Conclusion</h3>
+              <p class="essay-copy">
+                Aldebaran stands out because he feels shaped by long standing weight, loyalty, and hard compromises rather than flat clichés. Serving as a foil to Subaru while carrying a complicated dynamic tied to Priscilla and his deeper motives gives him real depth, making every move he makes feel heavy and purposeful.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer-bar">
+      <a href="#top" class="chapter-pill">BACK TO TOP</a>
+    </footer>
+  </div>
+
+  <div class="art-lightbox-backdrop" id="artLightbox" aria-hidden="true">
+    <div class="art-lightbox-card" role="dialog" aria-modal="true" aria-label="Artwork preview">
+      <img id="artLightboxImg" src="" alt="">
+      <div class="art-lightbox-meta">
+        <span id="artLightboxCaption">ARTWORK PREVIEW</span>
+        <button type="button" class="art-lightbox-close" id="artLightboxClose">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function initReZeroPage() {
+        var navLinks = document.querySelectorAll('a[href^="#"]');
+        navLinks.forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            var targetId = link.getAttribute("href");
+            if (!targetId || targetId === "#") return;
+            var targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              event.preventDefault();
+              targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+
+        var backdrop = document.getElementById("artLightbox");
+        var lightboxImg = document.getElementById("artLightboxImg");
+        var lightboxCaption = document.getElementById("artLightboxCaption");
+        var closeBtn = document.getElementById("artLightboxClose");
+
+        function openLightbox(img, frame) {
+          if (!img || !backdrop || !lightboxImg) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || "Artwork preview";
+          var captionEl = frame ? frame.querySelector(".art-caption") : null;
+          if (lightboxCaption) {
+            lightboxCaption.textContent = captionEl
+              ? captionEl.textContent.replace(/\s+/g, " ").trim()
+              : (img.alt || "ARTWORK PREVIEW");
+          }
+          backdrop.classList.add("is-open");
+          backdrop.setAttribute("aria-hidden", "false");
+        }
+
+        function closeLightbox() {
+          if (!backdrop) return;
+          backdrop.classList.remove("is-open");
+          backdrop.setAttribute("aria-hidden", "true");
+          if (lightboxImg) {
+            lightboxImg.src = "";
+          }
+        }
+
+        var frames = document.querySelectorAll(".art-frame");
+        frames.forEach(function (frame) {
+          var img = frame.querySelector("img");
+          if (img) {
+            img.addEventListener("error", function () {
+              var currentSrc = img.getAttribute("src") || "";
+              var customFallback = img.getAttribute("data-fallback-src");
+
+              if (customFallback && !img.dataset.customFallbackTried) {
+                img.dataset.customFallbackTried = "1";
+                img.setAttribute("src", customFallback);
+                return;
+              }
+
+              if (currentSrc.indexOf("../") === 0 && !img.dataset.parentFallbackTried) {
+                img.dataset.parentFallbackTried = "1";
+                img.setAttribute("src", currentSrc.slice(3));
+              }
+            });
+          }
+
+          frame.addEventListener("click", function () {
+            openLightbox(img, frame);
+          });
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener("click", closeLightbox);
+        }
+
+        if (backdrop) {
+          backdrop.addEventListener("click", function (event) {
+            if (event.target === backdrop) {
+              closeLightbox();
+            }
+          });
+        }
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            closeLightbox();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initReZeroPage);
+      } else {
+        initReZeroPage();
+      }
+    })();
+  </script>
+
+</body>
+</html>

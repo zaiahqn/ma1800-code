@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MONSTER THE BEAUTY OF MEDIA</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .subpage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 4px 4px 0px #111111;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      transform: translate(-2px, -3px);
+      box-shadow: 7px 7px 0px #111111;
+      background-color: #111111;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .series-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .series-tag {
+      padding: 0.3rem 0.65rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .series-tag:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .analysis-hero {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 5px 5px 0px #111111;
+      padding: 1.55rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .analysis-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 315px) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .art-frame {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 4px 4px 0px #111111;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .art-frame:hover {
+      transform: translate(-2px, -4px) scale(1.02);
+      box-shadow: 7px 8px 0px #111111;
+    }
+
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.05);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .art-frame:hover img {
+      transform: scale(1.04);
+      filter: contrast(1.09);
+    }
+
+    .art-caption {
+      padding: 0.5rem 0.65rem;
+      border-top: 2px solid #111111;
+      background-color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .art-caption-jp {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease;
+    }
+
+    .art-frame:hover .art-caption-jp,
+    .art-caption-jp:hover {
+      transform: translateY(-2px) scale(1.04);
+      letter-spacing: 0.2em;
+    }
+
+    .char-media-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .secondary-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .secondary-pair .art-caption {
+      padding: 0.4rem 0.45rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+    }
+
+    .secondary-pair .art-caption-jp {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-main-title {
+      font-family: "Arial Narrow", "Helvetica Neue", "Segoe UI", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.95rem, 3.6vw, 2.9rem);
+      line-height: 1.02;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .hero-jp-title {
+      display: inline-block;
+      width: fit-content;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: 0.14em;
+      color: #111111;
+      padding: 0.15rem 0.4rem;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-jp-title:hover {
+      transform: translateY(-2px) scale(1.03);
+      letter-spacing: 0.2em;
+      border-color: #111111;
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .chapter-pill {
+      padding: 0.45rem 0.8rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 3px 3px 0px #111111;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chapter-pill:hover,
+    .chapter-pill:focus-visible {
+      transform: translate(-2px, -3px);
+      background-color: #111111;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .essay-copy {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      line-height: 1.88;
+      letter-spacing: 0.01em;
+      color: #111111;
+    }
+
+    .essay-copy + .essay-copy {
+      margin-top: 0.95rem;
+    }
+
+    .study-section {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 5px 5px 0px #111111;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .study-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid #111111;
+    }
+
+    .study-heading {
+      font-family: "Impact", "Arial Narrow", "Helvetica Neue", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.08;
+    }
+
+    .study-jp {
+      display: inline-block;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: 0.16em;
+      padding: 0.15rem 0.45rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .study-jp:hover {
+      transform: translate(-2px, -2px) scale(1.04);
+      letter-spacing: 0.22em;
+      border-color: #111111;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .study-body-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 300px) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .study-body-grid.reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
+    }
+
+    .arc-beats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .beat-card {
+      padding-left: 1rem;
+      border-left: 2.5px solid #111111;
+    }
+
+    .beat-title {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: #111111;
+    }
+
+    .page-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 1rem;
+      border-top: 1.5px solid rgba(17, 17, 17, 0.25);
+    }
+
+    .art-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 9999;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+
+    .art-lightbox-backdrop.is-open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .art-lightbox-card {
+      position: relative;
+      max-width: min(680px, 94vw);
+      max-height: 90vh;
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 8px 8px 0px #111111;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transform: scale(0.95) translateY(8px);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .art-lightbox-backdrop.is-open .art-lightbox-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .art-lightbox-card img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border: 2px solid #111111;
+      object-fit: contain;
+    }
+
+    .art-lightbox-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .art-lightbox-close {
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 2px 2px 0px #111111;
+      padding: 0.3rem 0.65rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .art-lightbox-close:hover {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .analysis-hero-grid,
+      .study-body-grid,
+      .study-body-grid.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .study-body-grid.reverse .char-media-column {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="page-shell">
+    <div class="subpage-topbar">
+      <a href="../index.html" class="back-link">BACK TO ARCHIVE</a>
+      <div class="series-badge-group">
+        <span class="series-tag">PSYCHOLOGICAL THRILLER</span>
+      </div>
+    </div>
+
+    <header class="analysis-hero" id="overview">
+      <div class="analysis-hero-grid">
+        <figure class="art-frame">
+          <img src="../monster1.jpg" data-fallback-src="../monster.jpg" alt="Monster artwork">
+          <figcaption class="art-caption">
+            MONSTER
+            <br>
+            <span class="art-caption-jp" lang="ja">モンスター</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero-title-block">
+          <h1 class="hero-main-title">MONSTER</h1>
+          <p class="hero-jp-title" lang="ja">MONSTER モンスター</p>
+
+          <p class="essay-copy">
+            Monster feels completely different from a normal thriller because it treats evil as something learned, passed on, and mirrored inside human choices rather than a comic book villain plotting world domination. Set across post Cold War Germany and Eastern Europe, the story follows people trying to live with guilt, memory, and the aftermath of cruel experiments while a quiet, terrifying young man moves through ordinary towns and leaves ruin behind him. It asks uncomfortable questions about what makes a life worth saving, whether everyone truly starts out equal, and how a society built on fear and status quietly feeds the very darkness it claims to fight.
+          </p>
+
+          <p class="essay-copy">
+            The way the story unfolds makes every conversation feel like it carries weight years later. Small moments in hospitals, quiet villages, and rundown apartments connect back to buried history, showing how one person's choices can shape strangers who never even knew they were part of the same chain of events. Instead of rushing toward cheap shocks, the writing lets tension build through human psychology, moral hesitation, and the eerie feeling that anyone can be broken or bent if pushed into the right corner.
+          </p>
+
+          <p class="essay-copy">
+            What makes Monster stay in your head long after it ends is how deeply it looks at morality without handing out easy answers. It puts cold calculation right next to stubborn mercy, showing how someone who values every single life has to wrestle with what happens when saving one person sets a nightmare loose on everyone else. Every major character tests that tension in their own way, turning a slow burn mystery into a haunting look at human nature.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="chapter-nav" aria-label="Analysis sections">
+      <a href="#overview" class="chapter-pill">// CORE ASPECT OF THE STORY //</a>
+      <a href="#tenma" class="chapter-pill">// KENZO TENMA //</a>
+      <a href="#johan" class="chapter-pill">// JOHAN LIEBERT //</a>
+      <a href="#anna" class="chapter-pill">// ANNA LIEBERT //</a>
+    </nav>
+
+    <main>
+      <section class="study-section" id="tenma" aria-labelledby="tenma-heading">
+        <div class="study-header">
+          <h2 id="tenma-heading" class="study-heading">// KENZO TENMA //</h2>
+          <span class="study-jp" lang="ja">天馬 賢三</span>
+        </div>
+
+        <div class="study-body-grid">
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../tenma1.jpg" alt="Kenzo Tenma character artwork one">
+              <figcaption class="art-caption">
+                THE SURGEON
+                <br>
+                <span class="art-caption-jp" lang="ja">医師の誓い</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../tenma2.jpg" alt="Kenzo Tenma character artwork two">
+                <figcaption class="art-caption">
+                  THE PURSUIT
+                  <br>
+                  <span class="art-caption-jp" lang="ja">追跡の旅</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../tenma3.jpg" alt="Kenzo Tenma character artwork three">
+                <figcaption class="art-caption">
+                  THE CHOICE
+                  <br>
+                  <span class="art-caption-jp" lang="ja">命の重さ</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Introduction</h3>
+              <p class="essay-copy">
+                Kenzo Tenma starts out as a gifted, earnest Japanese neurosurgeon working in Dusseldorf who genuinely believes that a doctor's duty is to treat every human life as equal. At first he is still somewhat naive about how people behind closed doors actually operate, which becomes painfully clear when hospital politics and greed push him to prioritize a prominent patient over an immigrant worker, only for him to choose the boy instead and watch his career and standing get crushed for it. Seeing how cold, status obsessed, and callous people around him can be strips away his comfortable illusions and forces him to feel the real cost of his principles in a world that rewards self interest.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Journey</h3>
+              <p class="essay-copy">
+                Once Tenma discovers that the young boy he saved has grown into Johan Liebert, a charming, coldly manipulative killer responsible for horrors Tenma helped make possible, he sets his old naivety aside and goes on a relentless journey to track Johan down. That pursuit is driven by a heavy sense of personal responsibility because Tenma feels that his own hands brought a monster back into the world, yet walking through dark corners of Europe also forces him to face hard realities about violence, guilt, and whether a doctor who picks up a gun is still the same man he was. Along the way he meets people like Heinrich Lunge, a rigid, relentless police investigator who sees Tenma as a prime suspect, and Nina Fortner, a young woman searching for her own past who turns out to be deeply tied to Johan's history, testing Tenma's resolve at every turn.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Journeys End</h3>
+              <p class="essay-copy">
+                When Tenma finally reaches the end of his road and confronts Johan, he makes the choice to save Johan's life once more rather than end it with a bullet, holding onto his honest, altruistic nature even when everything pushes him toward vengeance. That decision highlights his direct parallel with Johan, because Tenma believes every single human life holds real value no matter what, whereas Johan believes no life has inherent value and that people are only equal in the fact that they all eventually die. Tenma's refusal to abandon his core belief even at the edge of ruin shows a quiet, stubborn strength that stands completely apart from Johan's nihilism.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="study-section" id="johan" aria-labelledby="johan-heading">
+        <div class="study-header">
+          <h2 id="johan-heading" class="study-heading">// JOHAN LIEBERT //</h2>
+          <span class="study-jp" lang="ja">ヨハン リーベルト</span>
+        </div>
+
+        <div class="study-body-grid reverse">
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Upbringing</h3>
+              <p class="essay-copy">
+                Johan Liebert's darkness grows out of a childhood warped by Franz Bonaparta, the man behind Red Rose Mansion and twisted experiments aimed at engineering a superior or perfect human being, where Johan and his twin sister were treated as subjects rather than children. Being born into a place where they were unwanted, used, and forced through psychological cruelty shaped how Johan saw the world from the very beginning, and his earliest extreme acts were tied to trying to protect his twin from the nightmare around them. Over time, carrying those memories and feeling like a creation made out of pain and abandonment turned his mind into something hollow and detached, where identity itself felt borrowed and fragile.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Nameless Monster</h3>
+              <p class="essay-copy">
+                As he moves across the story, Johan acts like a monster without a true name or fixed self, slipping effortlessly into people's trust and pulling strings so others commit atrocities for him. He operates around the bleak philosophy that the only thing all human beings are truly equal in is death, erasing differences of status, wealth, or virtue by reducing everyone to the same inevitable end. There is something chillingly mysterious and destructive about how he carries himself, because he rarely needs to raise his voice or swing a weapon to ruin lives, and staying close to him for too long feels deeply dangerous as people lose their footing and give themselves over to his influence.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Perfect Suicide</h3>
+              <p class="essay-copy">
+                When Johan's own suicidal despair takes over, he pushes toward what he sees as a grand, final erasure by nearly driving an entire town, Ruhenheim, into madness and mutual destruction so that nobody is left behind to remember or suffer. His final confrontation with Tenma, where Johan turns the barrel toward his own head and invites Tenma to shoot him, lays bare his entire philosophy and how directly it mirrors Tenma's. Johan wants proof that his nothingness is the final truth of existence, yet Tenma's choice to save him again refuses to validate Johan's wish for oblivion, leaving Johan's nihilism staring straight into a mercy it cannot easily defeat.
+              </p>
+            </div>
+          </div>
+
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../johan1.jpg" alt="Johan Liebert character artwork one">
+              <figcaption class="art-caption">
+                THE NAMELESS MONSTER
+                <br>
+                <span class="art-caption-jp" lang="ja">名前のない怪物</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../johan2.jpg" alt="Johan Liebert character artwork two">
+                <figcaption class="art-caption">
+                  RED ROSE CHILD
+                  <br>
+                  <span class="art-caption-jp" lang="ja">赤い薔薇の館</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../johan3.jpg" alt="Johan Liebert character artwork three">
+                <figcaption class="art-caption">
+                  THE VOID
+                  <br>
+                  <span class="art-caption-jp" lang="ja">究極の絶望</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="study-section" id="anna" aria-labelledby="anna-heading">
+        <div class="study-header">
+          <h2 id="anna-heading" class="study-heading">// ANNA LIEBERT //</h2>
+          <span class="study-jp" lang="ja">アンナ リーベルト</span>
+        </div>
+
+        <div class="study-body-grid">
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../anna1.jpg" alt="Anna Liebert character artwork one">
+              <figcaption class="art-caption">
+                THE OTHER TWIN
+                <br>
+                <span class="art-caption-jp" lang="ja">もうひとりの双子</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../anna2.jpg" alt="Anna Liebert character artwork two">
+                <figcaption class="art-caption">
+                  NINA FORTNER
+                  <br>
+                  <span class="art-caption-jp" lang="ja">記憶の糸</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../anna3.jpg" alt="Anna Liebert character artwork three">
+                <figcaption class="art-caption">
+                  THE TRUTH
+                  <br>
+                  <span class="art-caption-jp" lang="ja">向き合う覚悟</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Twins</h3>
+              <p class="essay-copy">
+                Anna Liebert, who also lives as Nina Fortner after being adopted and raised away from the worst of the horrors, shares a childhood bond with Johan that was scarred from the start by Franz Bonaparta's cruel experiments and the trauma of Red Rose Mansion. Growing up alongside Johan meant living inside an environment where love and safety were twisted by fear and control, and the memory of what happened to her family stayed buried deep in her mind until fragments began surfacing. That shared past binds her to Johan in a painful way, because even when she tries to live a normal life, the shadow of what they went through as children keeps pulling at her memory.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Change</h3>
+              <p class="essay-copy">
+                As repressed memories return and the truth of her past comes closer, Anna goes through a real shift from a gentle girl trying to hold onto peace into someone who has to become strong and face what happened head on. She sets out to uncover her brother's true motives and understand why he became who he is, refusing to stay blind or helpless while Johan pulls people toward ruin. Pushing forward through fear and painful recollections shows her determination to confront the truth of her own history rather than letting Johan define her fate.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Forgiveness</h3>
+              <p class="essay-copy">
+                One of the most complex layers of Anna's writing is how she confronts the buried memory of the night at the mansion, when her mother chose to hand over one twin to Franz Bonaparta and Anna carried the weight of believing she had been the one chosen or spared while Johan bore the brunt of that betrayal. Rather than letting that devastating truth turn her into a mirror of Johan's hatred or trap her in endless vengeance, she has to wrestle with what forgiveness and memory mean when the pain comes from someone you love and someone who hurt you so deeply. In the end, choosing to forgive Johan and let go of hatred even after everything he put her through shows a quiet moral strength that refuses to let cruelty have the final word over her soul.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer-bar">
+      <a href="#top" class="chapter-pill">BACK TO TOP</a>
+    </footer>
+  </div>
+
+  <div class="art-lightbox-backdrop" id="artLightbox" aria-hidden="true">
+    <div class="art-lightbox-card" role="dialog" aria-modal="true" aria-label="Artwork preview">
+      <img id="artLightboxImg" src="" alt="">
+      <div class="art-lightbox-meta">
+        <span id="artLightboxCaption">ARTWORK PREVIEW</span>
+        <button type="button" class="art-lightbox-close" id="artLightboxClose">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function initMonsterPage() {
+        var navLinks = document.querySelectorAll('a[href^="#"]');
+        navLinks.forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            var targetId = link.getAttribute("href");
+            if (!targetId || targetId === "#") return;
+            var targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              event.preventDefault();
+              targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+
+        var backdrop = document.getElementById("artLightbox");
+        var lightboxImg = document.getElementById("artLightboxImg");
+        var lightboxCaption = document.getElementById("artLightboxCaption");
+        var closeBtn = document.getElementById("artLightboxClose");
+
+        function openLightbox(img, frame) {
+          if (!img || !backdrop || !lightboxImg) return;
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt || "Artwork preview";
+          var captionEl = frame ? frame.querySelector(".art-caption") : null;
+          if (lightboxCaption) {
+            lightboxCaption.textContent = captionEl
+              ? captionEl.textContent.replace(/\s+/g, " ").trim()
+              : (img.alt || "ARTWORK PREVIEW");
+          }
+          backdrop.classList.add("is-open");
+          backdrop.setAttribute("aria-hidden", "false");
+        }
+
+        function closeLightbox() {
+          if (!backdrop) return;
+          backdrop.classList.remove("is-open");
+          backdrop.setAttribute("aria-hidden", "true");
+          if (lightboxImg) {
+            lightboxImg.src = "";
+          }
+        }
+
+        var frames = document.querySelectorAll(".art-frame");
+        frames.forEach(function (frame) {
+          var img = frame.querySelector("img");
+          if (img) {
+            img.addEventListener("error", function () {
+              var currentSrc = img.getAttribute("src") || "";
+              var customFallback = img.getAttribute("data-fallback-src");
+
+              if (customFallback && !img.dataset.customFallbackTried) {
+                img.dataset.customFallbackTried = "1";
+                img.setAttribute("src", customFallback);
+                return;
+              }
+
+              if (currentSrc.indexOf("../") === 0 && !img.dataset.parentFallbackTried) {
+                img.dataset.parentFallbackTried = "1";
+                img.setAttribute("src", currentSrc.slice(3));
+              }
+            });
+          }
+
+          frame.addEventListener("click", function () {
+            openLightbox(img, frame);
+          });
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener("click", closeLightbox);
+        }
+
+        if (backdrop) {
+          backdrop.addEventListener("click", function (event) {
+            if (event.target === backdrop) {
+              closeLightbox();
+            }
+          });
+        }
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            closeLightbox();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initMonsterPage);
+      } else {
+        initMonsterPage();
+      }
+    })();
+  </script>
+
+</body>
+</html>

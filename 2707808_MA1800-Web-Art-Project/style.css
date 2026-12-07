@@ -1,0 +1,725 @@
+/* Clean box sizing and reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Stark white gallery ground with dark ink */
+html,
+body {
+  background-color: #ffffff;
+  color: #111111;
+  min-height: 100vh;
+}
+
+body {
+  padding: 1.5rem 2.5rem 3rem;
+  overflow-x: clip;
+}
+
+/* Keep SVG filter definitions out of layout flow */
+.ink-filter-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Centered website container */
+.page-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Top bar combining the extended left title box, Gappy accent, and right-side editorial title */
+.site-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.35rem;
+  flex-wrap: wrap;
+}
+
+/* Slightly thicker ink border extending out past the left edge of the banner box */
+.title-box {
+  position: relative;
+  width: min(100%, 640px);
+  margin-left: -1.15rem;
+  border: 2.5px solid #111111;
+  background-color: #ffffff;
+  padding: 0.9rem 1.35rem;
+  box-shadow: 4px 4px 0px #111111;
+}
+
+/* Keeps Japanese symbols centered cleanly right beneath THE BEAUTY OF MEDIA */
+.title-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: fit-content;
+}
+
+/* Title lockup styling */
+.site-title {
+  font-family: "Arial Narrow", "Helvetica Neue", "Segoe UI", sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.85rem, 3.8vw, 2.95rem);
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #111111;
+  text-shadow: 2px 2px 0px rgba(17, 17, 17, 0.12);
+}
+
+/* Centered directly underneath THE BEAUTY OF MEDIA */
+.jp-subtext {
+  display: block;
+  width: 100%;
+  text-align: center;
+  margin-top: 0.35rem;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.14em;
+  line-height: 1.2;
+  color: #111111;
+}
+
+/* Gappy box inside the header with 1:1 image frame, centered Japanese label, and hover reveal */
+.header-gappy-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 104px;
+  border: 2.5px solid #111111;
+  background-color: #ffffff;
+  box-shadow: 4px 4px 0px #111111;
+  align-self: center;
+  z-index: 20;
+  cursor: pointer;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.header-gappy-wrap:hover,
+.header-gappy-wrap:focus-visible {
+  transform: translate(-2px, -3px) scale(1.04);
+  box-shadow: 7px 7px 0px #111111;
+  outline: none;
+}
+
+.header-gappy-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+.header-gappy-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.06) saturate(1.05);
+}
+
+.header-gappy-jp {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.3rem 0.4rem;
+  border-top: 2px solid #111111;
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+}
+
+.header-gappy-note {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  width: 320px;
+  max-width: calc(100vw - 3rem);
+  padding: 0.75rem 0.9rem;
+  border: 2.5px solid #111111;
+  background-color: #ffffff;
+  color: #111111;
+  box-shadow: 5px 5px 0px #111111;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -6px);
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+}
+
+.header-gappy-wrap:hover .header-gappy-note,
+.header-gappy-wrap:focus-visible .header-gappy-note {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+/* Right-side editorial title with pop-up hover and speech bubble */
+.site-meta {
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 0.25rem;
+  z-index: 25;
+}
+
+.meta-bubble-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+}
+
+.meta-label {
+  display: inline-block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #111111;
+  padding: 0.25rem 0.45rem;
+  border: 1.5px solid transparent;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+}
+
+.meta-bubble-trigger:hover .meta-label,
+.meta-bubble-trigger:focus-visible .meta-label {
+  transform: translate(-2px, -3px) scale(1.03);
+  border-color: #111111;
+  background-color: #ffffff;
+  box-shadow: 3px 3px 0px #111111;
+}
+
+.meta-speech-bubble {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: 315px;
+  max-width: calc(100vw - 3rem);
+  padding: 0.8rem 0.95rem;
+  border: 2.5px solid #111111;
+  background-color: #ffffff;
+  color: #111111;
+  box-shadow: 5px 5px 0px #111111;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.2s ease;
+}
+
+/* Speech bubble tail */
+.meta-speech-bubble::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  right: 26px;
+  border-width: 0 9px 10px 9px;
+  border-style: solid;
+  border-color: transparent transparent #111111 transparent;
+}
+
+.meta-speech-bubble::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  right: 28px;
+  border-width: 0 7px 8px 7px;
+  border-style: solid;
+  border-color: transparent transparent #ffffff transparent;
+}
+
+.meta-bubble-trigger:hover .meta-speech-bubble,
+.meta-bubble-trigger:focus-visible .meta-speech-bubble {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+/* Wide horizontal rectangle box */
+.banner-box {
+  position: relative;
+  width: 100%;
+  min-height: 292px;
+  border: 2.5px solid #111111;
+  background-color: #ffffff;
+  box-shadow: 5px 5px 0px #111111;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Pinned right into the bottom-left corner */
+.character-anchor {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: inline-block;
+  transform-origin: left bottom;
+  z-index: 2;
+}
+
+/* Gentle continuous sway anchored at bottom-left */
+.character-idle {
+  display: inline-block;
+  transform-origin: left bottom;
+  animation: character-breeze 3.6s ease-in-out infinite;
+}
+
+/* Positioned to meet both the left and bottom border lines cleanly */
+.character-img {
+  display: block;
+  height: 262px;
+  width: auto;
+  margin-left: -26px;
+  margin-bottom: -6px;
+  object-fit: contain;
+  object-position: left bottom;
+  mix-blend-mode: multiply;
+  filter: contrast(1.12) brightness(1.02);
+}
+
+/* Stacked column inside the rectangle box: heading -> paragraph -> interactive Japanese title */
+.center-statement {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 292px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 1.2rem 2rem 1.2rem 14rem;
+  text-align: center;
+}
+
+/* Stylish editorial display heading at the top of the box */
+.box-heading {
+  font-family: "Impact", "Arial Narrow", "Helvetica Neue", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.1vw, 1.75rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #111111;
+  line-height: 1.05;
+}
+
+/* Non-cursive monospace matching "The Complexity Within Anime" */
+.statement-copy {
+  max-width: 720px;
+  font-family: "Courier New", Courier, monospace;
+  font-style: normal;
+  font-size: clamp(0.78rem, 0.96vw, 0.88rem);
+  line-height: 1.45;
+  letter-spacing: 0.01em;
+  color: #111111;
+}
+
+/* Gritty brush/drip ink styling for メディアの美 beneath the paragraph with clean hover */
+.box-jp-ink {
+  position: relative;
+  display: inline-block;
+  margin-top: 0.2rem;
+  font-family: "HGP創英角ﾎﾟｯﾌﾟ体", "HG行書体", "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+  font-weight: 900;
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  letter-spacing: 0.22em;
+  line-height: 1.15;
+  color: #0d0d0d;
+  filter: url(#ink-drip-style) contrast(1.35);
+  text-shadow:
+    0 2px 0 rgba(13, 13, 13, 0.35),
+    2px 5px 1px rgba(13, 13, 13, 0.16);
+  cursor: pointer;
+  transition: letter-spacing 0.22s ease, transform 0.22s ease, filter 0.22s ease;
+}
+
+.box-jp-ink::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  margin-top: 4px;
+  background-color: #111111;
+  transform: scaleX(0.35);
+  transform-origin: center;
+  transition: transform 0.22s ease;
+}
+
+.box-jp-ink:hover {
+  letter-spacing: 0.28em;
+  transform: translateY(-2px);
+  filter: url(#ink-drip-style) contrast(1.65);
+}
+
+.box-jp-ink:hover::after {
+  transform: scaleX(1);
+}
+
+/* Divider line */
+.section-rule {
+  margin-top: 1.5rem;
+  border-top: 1.5px solid rgba(17, 17, 17, 0.25);
+}
+
+/* Animanga index section */
+.archive-section {
+  margin-top: 1.25rem;
+}
+
+.archive-head {
+  margin-bottom: 1.25rem;
+}
+
+/* Computer monospace font matching OPEN ANALYSIS */
+.archive-title {
+  font-family: "Courier New", Courier, monospace;
+  font-size: clamp(0.84rem, 1.15vw, 0.96rem);
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+/* 3-column card grid on the left, analysis note on the right */
+.archive-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+/* 3 cards per row */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.media-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border: 2.5px solid #111111;
+  background-color: #ffffff;
+  color: #111111;
+  text-decoration: none;
+  box-shadow: 5px 5px 0px #111111;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+}
+
+.media-card:hover,
+.media-card:focus-visible {
+  transform: translate(-3px, -4px);
+  box-shadow: 9px 9px 0px #111111;
+  background-color: #111111;
+  color: #ffffff;
+  outline: none;
+}
+
+/* Identical rectangular cover frame for all cards */
+.media-thumb-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-bottom: 2.5px solid #111111;
+  background-color: #111111;
+}
+
+.media-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+}
+
+/* Crop bottom credit area above Araki's name while keeping the top intact */
+.jojo-thumb {
+  transform-origin: center top;
+  transform: scale(1.16);
+}
+
+.media-card:hover .media-thumb,
+.media-card:focus-visible .media-thumb {
+  transform: scale(1.05);
+  filter: contrast(1.08);
+}
+
+.media-card:hover .jojo-thumb,
+.media-card:focus-visible .jojo-thumb {
+  transform: scale(1.22);
+  filter: contrast(1.08);
+}
+
+.media-card-body {
+  flex: 1;
+  padding: 0.85rem 0.95rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.media-title {
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 700;
+  font-size: clamp(0.88rem, 1.1vw, 1.05rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.25;
+}
+
+.media-genre {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.16rem 0.45rem;
+  border: 1.5px solid currentColor;
+}
+
+.media-go {
+  margin-top: auto;
+  padding-top: 0.25rem;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease;
+}
+
+.media-card:hover .media-go,
+.media-card:focus-visible .media-go {
+  transform: translateX(4px);
+}
+
+/* Right-side note in the same monospace font as the genre tags */
+.archive-sidebar {
+  position: sticky;
+  top: 1.5rem;
+  padding: 1rem 1.15rem;
+  border-left: 2px solid #111111;
+}
+
+.archive-sidebar-copy {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.65;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+/* Johnny container placed directly under the "Each analysis..." text */
+.sidebar-johnny-group {
+  margin-top: 1rem;
+  cursor: pointer;
+  outline: none;
+}
+
+.sidebar-feature-box {
+  border: 2.5px solid #111111;
+  background-color: #ffffff;
+  box-shadow: 4px 4px 0px #111111;
+  overflow: hidden;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-johnny-group:hover .sidebar-feature-box,
+.sidebar-johnny-group:focus-visible .sidebar-feature-box {
+  transform: translate(-2px, -4px) scale(1.02);
+  box-shadow: 7px 8px 0px #111111;
+}
+
+.sidebar-feature-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  image-rendering: -webkit-optimize-contrast;
+  filter: contrast(1.06) saturate(1.05);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+}
+
+.sidebar-johnny-group:hover .sidebar-feature-img,
+.sidebar-johnny-group:focus-visible .sidebar-feature-img {
+  transform: scale(1.03);
+  filter: contrast(1.1) saturate(1.08);
+}
+
+.sidebar-feature-jp {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 0.45rem 0.65rem;
+  border-top: 2px solid #111111;
+  background-color: #ffffff;
+  color: #111111;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+}
+
+.sidebar-feature-note {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border: 2px solid #111111;
+  background-color: #ffffff;
+  color: #111111;
+  box-shadow: 3px 3px 0px #111111;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  overflow: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.22s ease, max-height 0.28s ease, padding 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-johnny-group:hover .sidebar-feature-note,
+.sidebar-johnny-group:focus-visible .sidebar-feature-note {
+  opacity: 1;
+  max-height: 260px;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  transform: translateY(0);
+}
+
+@keyframes character-breeze {
+  0%, 100% {
+    transform: translateX(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateX(12px) rotate(1.5deg);
+  }
+}
+
+@media (max-width: 1100px) {
+  .archive-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .archive-sidebar {
+    position: static;
+    border-left: none;
+    border-top: 2px solid #111111;
+    padding: 1rem 0 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .center-statement {
+    padding: 1.25rem 1.5rem 1.25rem 11.5rem;
+  }
+
+  .media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 1rem 1.25rem 2rem;
+  }
+
+  .title-box {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .header-gappy-wrap {
+    width: 92px;
+  }
+
+  .meta-speech-bubble {
+    right: auto;
+    left: 0;
+    transform-origin: top left;
+  }
+
+  .meta-speech-bubble::before {
+    right: auto;
+    left: 26px;
+  }
+
+  .meta-speech-bubble::after {
+    right: auto;
+    left: 28px;
+  }
+
+  .banner-box {
+    min-height: 292px;
+  }
+
+  .center-statement {
+    min-height: 292px;
+    padding: 1.25rem 1.25rem 15.5rem;
+  }
+
+  .media-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .character-idle,
+  .header-gappy-wrap,
+  .header-gappy-note,
+  .meta-label,
+  .meta-speech-bubble,
+  .media-card,
+  .media-thumb,
+  .media-go,
+  .sidebar-feature-box,
+  .sidebar-feature-img,
+  .sidebar-feature-note,
+  .box-jp-ink,
+  .box-jp-ink::after {
+    animation: none;
+    transition: none;
+  }
+}

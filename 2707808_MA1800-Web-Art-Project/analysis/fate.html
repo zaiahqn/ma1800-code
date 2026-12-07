@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FATE STAY NIGHT THE BEAUTY OF MEDIA</title>
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .subpage-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.95rem;
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 4px 4px 0px #111111;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      transform: translate(-2px, -3px);
+      box-shadow: 7px 7px 0px #111111;
+      background-color: #111111;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .series-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .series-tag {
+      padding: 0.3rem 0.65rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .series-tag:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .analysis-hero {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 5px 5px 0px #111111;
+      padding: 1.55rem 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .analysis-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 315px) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .art-frame {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 4px 4px 0px #111111;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .art-frame:hover {
+      transform: translate(-2px, -4px) scale(1.02);
+      box-shadow: 7px 8px 0px #111111;
+    }
+
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      object-position: center top;
+      filter: contrast(1.05);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), filter 0.25s ease;
+    }
+
+    .art-frame:hover img {
+      transform: scale(1.04);
+      filter: contrast(1.09);
+    }
+
+    .art-caption {
+      padding: 0.5rem 0.65rem;
+      border-top: 2px solid #111111;
+      background-color: #ffffff;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    .art-caption-jp {
+      display: inline-block;
+      margin-top: 0.2rem;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease;
+    }
+
+    .art-frame:hover .art-caption-jp,
+    .art-caption-jp:hover {
+      transform: translateY(-2px) scale(1.04);
+      letter-spacing: 0.2em;
+    }
+
+    .char-media-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .secondary-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+    }
+
+    .secondary-pair .art-caption {
+      padding: 0.4rem 0.45rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.05em;
+    }
+
+    .secondary-pair .art-caption-jp {
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .hero-main-title {
+      font-family: "Arial Narrow", "Helvetica Neue", "Segoe UI", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.95rem, 3.6vw, 2.9rem);
+      line-height: 1.02;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .hero-jp-title {
+      display: inline-block;
+      width: fit-content;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-weight: 700;
+      font-size: 1.12rem;
+      letter-spacing: 0.14em;
+      color: #111111;
+      padding: 0.15rem 0.4rem;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-jp-title:hover {
+      transform: translateY(-2px) scale(1.03);
+      letter-spacing: 0.2em;
+      border-color: #111111;
+    }
+
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .chapter-pill {
+      padding: 0.45rem 0.8rem;
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 3px 3px 0px #111111;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .chapter-pill:hover,
+    .chapter-pill:focus-visible {
+      transform: translate(-2px, -3px);
+      background-color: #111111;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .essay-copy {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      line-height: 1.88;
+      letter-spacing: 0.01em;
+      color: #111111;
+    }
+
+    .essay-copy + .essay-copy {
+      margin-top: 0.95rem;
+    }
+
+    .study-section {
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 5px 5px 0px #111111;
+      padding: 1.65rem 1.8rem;
+      margin-bottom: 1.85rem;
+    }
+
+    .study-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 2px solid #111111;
+    }
+
+    .study-heading {
+      font-family: "Impact", "Arial Narrow", "Helvetica Neue", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.08;
+    }
+
+    .study-jp {
+      display: inline-block;
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+      font-weight: 700;
+      font-size: 1.04rem;
+      letter-spacing: 0.16em;
+      padding: 0.15rem 0.45rem;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), letter-spacing 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .study-jp:hover {
+      transform: translate(-2px, -2px) scale(1.04);
+      letter-spacing: 0.22em;
+      border-color: #111111;
+      box-shadow: 3px 3px 0px #111111;
+    }
+
+    .study-body-grid {
+      display: grid;
+      grid-template-columns: minmax(230px, 300px) minmax(0, 1fr);
+      gap: 1.8rem;
+      align-items: start;
+    }
+
+    .study-body-grid.reverse {
+      grid-template-columns: minmax(0, 1fr) minmax(230px, 300px);
+    }
+
+    .arc-beats {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .beat-card {
+      padding-left: 1rem;
+      border-left: 2.5px solid #111111;
+    }
+
+    .beat-title {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      color: #111111;
+    }
+
+    .page-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 1rem;
+      border-top: 1.5px solid rgba(17, 17, 17, 0.25);
+    }
+
+    .art-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 9999;
+    }
+
+    .art-lightbox-backdrop.is-open {
+      display: flex;
+    }
+
+    .art-lightbox-card {
+      position: relative;
+      max-width: min(680px, 94vw);
+      max-height: 90vh;
+      border: 2.5px solid #111111;
+      background-color: #ffffff;
+      box-shadow: 8px 8px 0px #111111;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .art-lightbox-card img {
+      display: block;
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+      border: 2px solid #111111;
+      object-fit: contain;
+    }
+
+    .art-lightbox-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111111;
+    }
+
+    .art-lightbox-close {
+      border: 2px solid #111111;
+      background-color: #ffffff;
+      color: #111111;
+      box-shadow: 2px 2px 0px #111111;
+      padding: 0.3rem 0.65rem;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .art-lightbox-close:hover {
+      background-color: #111111;
+      color: #ffffff;
+    }
+
+    @media (max-width: 860px) {
+      .analysis-hero-grid,
+      .study-body-grid,
+      .study-body-grid.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .study-body-grid.reverse .char-media-column {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <div class="page-shell">
+    <div class="subpage-topbar">
+      <a href="../index.html" class="back-link">BACK TO ARCHIVE</a>
+      <div class="series-badge-group">
+        <span class="series-tag">DARK FANTASY</span>
+      </div>
+    </div>
+
+    <header class="analysis-hero" id="overview">
+      <div class="analysis-hero-grid">
+        <figure class="art-frame">
+          <img src="../fate1.jpg" data-fallback-src="../fate.jpg" alt="Fate Stay Night artwork">
+          <figcaption class="art-caption">
+            FATE STAY NIGHT
+            <br>
+            <span class="art-caption-jp" lang="ja">フェイト ステイ ナイト</span>
+          </figcaption>
+        </figure>
+
+        <div class="hero-title-block">
+          <h1 class="hero-main-title">FATE STAY NIGHT SERIES</h1>
+          <p class="hero-jp-title" lang="ja">Fate stay night</p>
+
+          <p class="essay-copy">
+            Fate stay night is built around a hidden war called the Holy Grail War where seven mages called Masters summon heroic spirits from myth and history called Servants to fight in secret battles until one pair remains and claims an omnipotent wish granting cup. The magic system works through circuits inside a mage's body and a pact that binds Master and Servant together with Command Spells so the spirit can stay anchored in the modern world and draw power from mana. What makes the war hit so hard is that the Grail does not hand out a clean miracle and instead reflects whatever twisted desire or corruption was poured into it so people chasing salvation end up confronting the real price of their wishes.
+          </p>
+
+          <p class="essay-copy">
+            At its core the Fate stay night series revolves around ideals and what happens when someone tries to live by an impossible standard in a messy world. Different routes and entries push the same core cast through different choices and realities so you see how a person's convictions hold up under pressure and where blind devotion can break a soul. Instead of treating fighting as just flashy battles the story uses conflict to test whether a person is living for their own real life or chasing a ghost of perfection.
+          </p>
+
+          <p class="essay-copy">
+            Beyond stay night itself Fate opens up into a massive franchise with tons of entries like Fate Grand Order and Fate Strange Fake and The Case Files of Lord El Melloi II and man each branch explores a different side of magic history and human desire. It is well worth experiencing the full picture across both the visual novel and the anime adaptations so you get a real feel for how rich the writing is and how different stories build on the same world without losing their own heart.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <nav class="chapter-nav" aria-label="Analysis sections">
+      <a href="#overview" class="chapter-pill">// HOLY GRAIL AND THEMES //</a>
+      <a href="#shirou" class="chapter-pill">// SHIROU EMIYA //</a>
+      <a href="#saber" class="chapter-pill">// SABER //</a>
+      <a href="#archer" class="chapter-pill">// ARCHER //</a>
+    </nav>
+
+    <main>
+      <section class="study-section" id="shirou" aria-labelledby="shirou-heading">
+        <div class="study-header">
+          <h2 id="shirou-heading" class="study-heading">// SHIROU EMIYA //</h2>
+          <span class="study-jp" lang="ja">衛宮 士郎</span>
+        </div>
+
+        <div class="study-body-grid">
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../shirou1.jpg" alt="Shirou Emiya character artwork one">
+              <figcaption class="art-caption">
+                THE IDEALIST
+                <br>
+                <span class="art-caption-jp" lang="ja">正義の味方</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../shirou2.jpg" alt="Shirou Emiya character artwork two">
+                <figcaption class="art-caption">
+                  TRACE ON
+                  <br>
+                  <span class="art-caption-jp" lang="ja">投影魔術</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../shirou3.jpg" alt="Shirou Emiya character artwork three">
+                <figcaption class="art-caption">
+                  REAL ANSWER
+                  <br>
+                  <span class="art-caption-jp" lang="ja">自分の答え</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Altruism</h3>
+              <p class="essay-copy">
+                Shirou Emiya is a teenage mage in training who survived a devastating fire as a child and had his altruism shaped directly by his adoptive father Kiritsugu Emiya who pulled him from the flames and left behind the dream of becoming a hero of justice who saves everyone. What looks like pure selfless kindness on the surface and man it actually grows out of deep survivor guilt and a habit of treating his own life as worthless next to other people's survival. Because Kiritsugu lived by cold utilitarian sacrifice to save the many and Shirou inherited that ideal without fully understanding its cost Shirou ends up throwing himself into danger automatically and treating self destruction like a moral duty.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Projection</h3>
+              <p class="essay-copy">
+                As a mage Shirou struggles with standard spells and shines at projection magic where he rebuilds weapons from memory and understands their history and structure. That ability mirrors how he lives his life because he tries to imitate an ideal he inherited from Kiritsugu rather than building a self from scratch. He sees the shape of justice clearly from the outside and recreates it over and over and man he has to learn that copying a dream without owning the pain and responsibility behind it leaves him hollow when reality pushes back.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Conviction</h3>
+              <p class="essay-copy">
+                What makes Shirou's growth hit so hard across routes like Unlimited Blade Works and Heaven's Feel is how he chooses what matters most when his old dream gets tested to the limit. Facing Archer a bitter older version of himself from a future that went wrong forces Shirou to look straight at what happens if his ideal stays blind and rigid and he breaks past that trap by owning his choice with eyes wide open. Then in the Heaven's Feel route Shirou makes the wrenching choice to protect Sakura Matou and abandon his old savior complex for the one person standing right in front of him and man that shift shows how deeply written he is because he chooses real human love and responsibility over a hollow promise.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="study-section" id="saber" aria-labelledby="saber-heading">
+        <div class="study-header">
+          <h2 id="saber-heading" class="study-heading">// SABER //</h2>
+          <span class="study-jp" lang="ja">アルトリア ペンドラゴン</span>
+        </div>
+
+        <div class="study-body-grid reverse">
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Kingship</h3>
+              <p class="essay-copy">
+                Saber is the Saber class Servant summoned in the war and her true identity is King Arthur who ruled Britain with strict duty and carried the weight of an entire nation. She believed a true king had to set aside personal feelings and act as an unfeeling pillar of law so her people could survive. That kind of kingship kept her upright through endless battles and man it also alienated her from the very humans she ruled because they could not connect with a leader who acted like a machine of duty.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Regret</h3>
+              <p class="essay-copy">
+                Saber enters the Holy Grail War desperate to use a wish to redo her reign and find someone else who could have ruled Britain better in her place. Her regret runs so deep because confronting Berserker who is Lancelot an old knight and friend from her own round table driven mad by guilt and betrayal and clashing with Rider Iskandar the King of Conquerors a bold charismatic ruler who lived for conquest and feast rather than self denial forces her to see how blind her rigid perfection was. Watching Lancelot's madness and hearing Iskandar challenge her idea of what a king owes to people exposes her flaws and man she realizes that erasing her past cannot fix human hearts that were already hurt.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Acceptance</h3>
+              <p class="essay-copy">
+                Through fighting alongside Shirou and facing what her wish would actually undo Saber slowly comes to accept that her reign and her choices were real and meaningful even with their tragic end. Letting go of the urge to rewrite the past does not mean she stops caring about justice and it means she finally claims her own pride and humanity instead of erasing herself. That shift lets her stand tall as a person rather than a broken symbol of duty and man it brings real peace to a soul that had been at war with itself for far too long.
+              </p>
+            </div>
+          </div>
+
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../saber1.jpg" alt="Saber character artwork one">
+              <figcaption class="art-caption">
+                THE KING
+                <br>
+                <span class="art-caption-jp" lang="ja">騎士王</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../saber2.jpg" alt="Saber character artwork two">
+                <figcaption class="art-caption">
+                  BURDEN OF DUTY
+                  <br>
+                  <span class="art-caption-jp" lang="ja">責務の重圧</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../saber3.jpg" alt="Saber character artwork three">
+                <figcaption class="art-caption">
+                  ACCEPTANCE
+                  <br>
+                  <span class="art-caption-jp" lang="ja">誇りと受容</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="study-section" id="archer" aria-labelledby="archer-heading">
+        <div class="study-header">
+          <h2 id="archer-heading" class="study-heading">// ARCHER //</h2>
+          <span class="study-jp" lang="ja">アーチャー</span>
+        </div>
+
+        <div class="study-body-grid">
+          <div class="char-media-column">
+            <figure class="art-frame">
+              <img src="../archer1.jpg" alt="Archer character artwork one">
+              <figcaption class="art-caption">
+                COUNTER GUARDIAN
+                <br>
+                <span class="art-caption-jp" lang="ja">抑止力</span>
+              </figcaption>
+            </figure>
+
+            <div class="secondary-pair">
+              <figure class="art-frame">
+                <img src="../archer2.jpg" alt="Archer character artwork two">
+                <figcaption class="art-caption">
+                  UNLIMITED BLADE WORKS
+                  <br>
+                  <span class="art-caption-jp" lang="ja">無限の剣製</span>
+                </figcaption>
+              </figure>
+
+              <figure class="art-frame">
+                <img src="../archer3.jpg" alt="Archer character artwork three">
+                <figcaption class="art-caption">
+                  FUTURE SHIROU
+                  <br>
+                  <span class="art-caption-jp" lang="ja">もうひとりの結末</span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="arc-beats">
+            <div class="beat-card">
+              <h3 class="beat-title">Betrayal</h3>
+              <p class="essay-copy">
+                Archer is a cynical Archer class Servant who fights with twin blades and reality marble magic and turns out to be a future version of Shirou Emiya who became a Counter Guardian bound to clean up human slaughter forever. After spending his life chasing impossible salvation and getting betrayed by the very ideal he served he came to see his past self's dream as a cruel lie. That bitter betrayal turns him against Shirou because Archer wants to kill his younger self and sever the chain before it creates another broken servant of ideals.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Contradiction</h3>
+              <p class="essay-copy">
+                Archer is packed with contradiction because he mocks Shirou's idealism and claims he hates what he became yet he still carries the exact same blade reality and refusal to abandon people when it counts. Even while trying to break Shirou's spirit and prove that saving everyone is impossible Archer's own actions keep showing the stubborn core that made him who he is. Seeing him clash with Shirou is like watching a man fight his own shadow and man it shows how deeply that ideal was woven into his bones even after it ruined his peace.
+              </p>
+            </div>
+
+            <div class="beat-card">
+              <h3 class="beat-title">Transcendence</h3>
+              <p class="essay-copy">
+                The dynamic between Archer and Shirou reaches its peak when Shirou refuses to become a hollow copy of Archer's despair and instead stands by his own choice to walk the path knowing the cost. By proving he is not just repeating Archer's blind self destruction Shirou breaks past the fate Archer feared and forces Archer to confront his own lingering humanity. That clash lets Shirou move forward with real conviction and gives Archer a quiet measure of release because the boy he once was finally chose his own truth instead of drowning in regret.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-footer-bar">
+      <a href="#top" class="chapter-pill">BACK TO TOP</a>
+    </footer>
+  </div>
+
+  <div class="art-lightbox-backdrop" id="artLightbox" aria-hidden="true">
+    <div class="art-lightbox-card" role="dialog" aria-modal="true" aria-label="Artwork preview">
+      <img id="artLightboxImg" src="" alt="">
+      <div class="art-lightbox-meta">
+        <span id="artLightboxCaption">ARTWORK PREVIEW</span>
+        <button type="button" class="art-lightbox-close" id="artLightboxClose">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      function initFatePage() {
+        var navLinks = document.querySelectorAll('a[href^="#"]');
+        navLinks.forEach(function (link) {
+          link.addEventListener("click", function (event) {
+            var targetId = link.getAttribute("href");
+            if (!targetId || targetId === "#") return;
+            var targetEl = document.querySelector(targetId);
+            if (targetEl) {
+              event.preventDefault();
+              targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+          });
+        });
+
+        var backdrop = document.getElementById("artLightbox");
+        var lightboxImg = document.getElementById("artLightboxImg");
+        var lightboxCaption = document.getElementById("artLightboxCaption");
+        var closeBtn = document.getElementById("artLightboxClose");
+
+        function closeLightbox() {
+          if (!backdrop) return;
+          backdrop.classList.remove("is-open");
+          backdrop.setAttribute("aria-hidden", "true");
+          if (lightboxImg) {
+            lightboxImg.src = "";
+          }
+        }
+
+        var frames = document.querySelectorAll(".art-frame");
+        frames.forEach(function (frame) {
+          var img = frame.querySelector("img");
+          if (img) {
+            img.addEventListener("error", function () {
+              var currentSrc = img.getAttribute("src") || "";
+              var customFallback = img.getAttribute("data-fallback-src");
+
+              if (customFallback && !img.dataset.customFallbackTried) {
+                img.dataset.customFallbackTried = "1";
+                img.setAttribute("src", customFallback);
+                return;
+              }
+
+              if (currentSrc.indexOf("../") === 0 && !img.dataset.parentFallbackTried) {
+                img.dataset.parentFallbackTried = "1";
+                img.setAttribute("src", currentSrc.slice(3));
+              }
+            });
+          }
+
+          frame.addEventListener("click", function () {
+            if (!img || !backdrop || !lightboxImg) return;
+            lightboxImg.src = img.currentSrc || img.src;
+            lightboxImg.alt = img.alt || "Artwork preview";
+            var captionEl = frame.querySelector(".art-caption");
+            if (lightboxCaption) {
+              lightboxCaption.textContent = captionEl
+                ? captionEl.textContent.replace(/\s+/g, " ").trim()
+                : (img.alt || "ARTWORK PREVIEW");
+            }
+            backdrop.classList.add("is-open");
+            backdrop.setAttribute("aria-hidden", "false");
+          });
+        });
+
+        if (closeBtn) {
+          closeBtn.addEventListener("click", closeLightbox);
+        }
+
+        if (backdrop) {
+          backdrop.addEventListener("click", function (event) {
+            if (event.target === backdrop) {
+              closeLightbox();
+            }
+          });
+        }
+
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape") {
+            closeLightbox();
+          }
+        });
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initFatePage);
+      } else {
+        initFatePage();
+      }
+    })();
+  </script>
+
+</body>
+</html>
